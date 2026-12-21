@@ -1,0 +1,18 @@
+name: CrynaClearLag
+version: 2.0.0
+main: com.cryna.crynaclearlag.CrynaClearLag
+api-version: '1.21'
+author: Cryna
+description: Lightweight configurable item cleanup plugin with MiniMessage announcements.
+commands:
+  clearlag:
+    description: Manage CrynaClearLag.
+    usage: /clearlag [reload|help]
+    aliases: [clag]
+permissions:
+  crynaclearlag.use:
+    description: Allows manual item cleanup.
+    default: op
+  crynaclearlag.reload:
+    description: Allows reloading the configuration.
+    default: op

@@ -1,0 +1,26 @@
+# CrynaClearLag 2.0.0
+# Time values are in seconds.
+settings:
+  auto-clear: true
+  interval-seconds: 300
+  warning-seconds: [60, 30, 10, 5, 4, 3, 2, 1]
+
+cleanup:
+  dropped-items: true
+  experience-orbs: false
+  arrows: false
+  tridents: false
+  remove-named-entities: false
+  remove-persistent-entities: false
+
+messages:
+  prefix: "<gradient:#42d9ff:#8b7bff><bold>CrynaClearLag</bold></gradient> <dark_gray>»</dark_gray> "
+  warning: "<yellow>Ground items will be cleared in <white><seconds></white> seconds.</yellow>"
+  started: "<green>Cleanup complete! Removed <white><count></white> entities.</green>"
+  nothing: "<gray>No eligible entities were found.</gray>"
+  reloaded: "<green>Configuration reloaded.</green>"
+  no-permission: "<red>You do not have permission.</red>"
+  help:
+    - "<aqua>/clearlag</aqua> <gray>- Run cleanup now"
+    - "<aqua>/clearlag reload</aqua> <gray>- Reload configuration"
+    - "<aqua>/clearlag help</aqua> <gray>- Show this help"
