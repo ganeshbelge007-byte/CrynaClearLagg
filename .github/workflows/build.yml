@@ -1,23 +1,52 @@
+
 name: Build CrynaClearLag
 
 on:
   push:
-    branches: [main, master]
+    branches: ["main", "master"]
+  pull_request:
   workflow_dispatch:
 
 jobs:
   build:
+    name: Build for Minecraft ${{ matrix.minecraft }}
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: "1.21.5+ (Java 21)"
+            java: "21"
+            paper-version: "1.21.5-R0.1-SNAPSHOT"
+            artifact: "CrynaClearLag-Java21"
+
+          - minecraft: "26.4 (Java 25)"
+            java: "25"
+            paper-version: "[26.4.1.build,)"
+            artifact: "CrynaClearLag-Java25"
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: ${{ matrix.java }}
           cache: maven
-      - name: Build
-        run: mvn clean package
-      - uses: actions/upload-artifact@v4
+
+      - name: Build plugin
+        run: >
+          mvn -B clean package
+          -Dmaven.compiler.release=${{ matrix.java }}
+          -Dpaper.version='${{ matrix.paper-version }}'
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: CrynaClearLag-2.0.0
-          path: target/CrynaClearLag-2.0.0.jar
+          name: ${{ matrix.artifact }}
+          path: target/CrynaClearLag-*.jar
+          if-no-files-found: error
+          
